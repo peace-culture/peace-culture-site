@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ピース・カルチャープロジェクト | 宗教共存からみる文化と平和</title>
+
+<!--
+  使用方法：
+  1) このファイルを index.html として保存
+  2) 同じフォルダにヒーロー画像を置く（例: main.jpg または メインイメージ.jpg）
+  3) ブラウザで開けばOK
+-->
+
+<style>
+  :root{
+    --bg-1:#f7fbff;       /* 優しい空色 */
+    --bg-2:#fff6f8;       /* 桜っぽい薄ピンク */
+    --accent-1:#cfc8ff;   /* 穏やかな紫 */
+    --muted:#6b6b6b;      /* 文字色 */
+    --glass: rgba(255,255,255,0.72);
+  }
+
+  /* Reset & base */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family: "Yu Gothic","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+    background: linear-gradient(180deg,var(--bg-1) 0%, #fbf8ff 50%, var(--bg-2) 100%);
+    color:var(--muted);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.8;
+    overflow-x:hidden;
+    padding-bottom:60px;
+  }
+
+  /* gentle particle layer */
+  .particle-layer{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background: radial-gradient(circle at 10% 10%, rgba(255,255,255,0.6) 0px, transparent 120px),
+                radial-gradient(circle at 90% 80%, rgba(230,240,255,0.6) 0px, transparent 180px);
+    mix-blend-mode: screen;
+  }
+  .particle {
+    position:absolute;
+    border-radius:50%;
+    background: rgba(255,255,255,0.7);
+    filter: blur(6px);
+    opacity:0.7;
+    animation: floatSlow linear infinite;
+  }
+  .p1{width:12px;height:12px;left:8%;top:20%;animation-duration:18s}
+  .p2{width:8px;height:8px;left:70%;top:10%;animation-duration:22s}
+  .p3{width:20px;height:20px;left:40%;top:60%;animation-duration:26s}
+  .p4{width:6px;height:6px;left:82%;top:42%;animation-duration:20s}
+  .p5{width:14px;height:14px;left:22%;top:78%;animation-duration:24s}
+  @keyframes floatSlow{
+    0% { transform: translateY(0) translateX(0) scale(1) }
+    50% { transform: translateY(-18px) translateX(6px) scale(1.08) }
+    100% { transform: translateY(0) translateX(0) scale(1) }
+  }
+
+  /* layout container */
+  .wrap{position:relative; z-index:10; max-width:1200px; margin:0 auto; padding:28px;}
+
+  /* nav */
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 0;
+  }
+  .logo{
+    display:flex; align-items:center; gap:12px;
+    font-weight:700; font-size:1.05rem;
+    color: #4a4a4a;
+  }
+  .logo .icon{
+    width:44px; height:44px; background:linear-gradient(135deg,#fef3f7,#e6f2ff);
+    display:flex; align-items:center; justify-content:center; border-radius:12px;
+    box-shadow: 0 6px 18px rgba(150,150,200,0.08);
+    font-size:1.2rem;
+  }
+
+  .nav-links{display:flex; gap:18px; align-items:center}
+  .nav-links a{
+    text-decoration:none; color:var(--muted); font-weight:600; font-size:0.98rem;
+    padding:8px 12px; border-radius:12px;
+    transition: all .25s ease;
+  }
+  .nav-links a:hover{ background:var(--glass); color:#3f3f3f; transform:translateY(-2px) }
+
+  /* header / hero */
+  .hero{
+    margin-top:12px;
+    display:flex; align-items:center; justify-content:center;
+    padding:28px 12px 52px;
+  }
+  .hero-inner{ width:100%; display:grid; grid-template-columns: 1fr 420px; gap:28px; align-items:center; }
+
+  /* hero copy */
+  .hero-copy h1{
+    font-size:2.2rem; line-height:1.05; color:#36404a; font-weight:800;
+    letter-spacing:0.6px;
+  }
+  .lead{
+    margin-top:12px; font-size:1rem; color:#59626a; max-width:42ch;
+  }
+  .no-wrap {
+  white-space: nowrap;
+  }
+  
+  .btn-primary{
+    background: linear-gradient(90deg,#e9f6ff,#fff0f4);
+    box-shadow: 0 10px 30px rgba(150,150,200,0.08);
+    color:#36404a;
+  }
+  .btn-soft{
+    background:transparent; border:1px solid rgba(90,100,110,0.08); color:#59626a;
+  }
+
+  /* hero visual */
+  .hero-visual {
+    justify-self:center;
+    position:relative;
+    width:100%;
+    max-width:420px;
+  }
+  .visual-card{
+    border-radius:28px;
+    overflow:hidden;
+    background:var(--glass);
+    box-shadow: 0 18px 50px rgba(130,120,160,0.08);
+    border: 1px solid rgba(255,255,255,0.6);
+    position:relative;
+  }
+  .visual-card img{
+    display:block;
+    width:100%;
+    height:auto;
+    object-fit:cover;
+    filter: saturate(0.98) contrast(1.02) brightness(1.02);
+    transform-origin:center;
+    transition: transform .6s cubic-bezier(.2,.9,.2,1), box-shadow .4s;
+  }
+  /* soft overlay gradient for peace feel */
+  .visual-card::after{
+    content:"";
+    position:absolute; inset:0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(250,245,250,0.18));
+    pointer-events:none;
+  }
+  /* tiny vignette and soft border */
+  .visual-frame{
+    padding:10px; background:transparent;
+  }
+
+  /* subtle hover (not strong) */
+  .visual-card:hover img{
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 26px 80px rgba(120,110,150,0.08);
+  }
+
+  /* sections */
+  .section{
+    background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.9));
+    border-radius:18px;
+    padding:34px;
+    margin:36px 0;
+    border:1px solid rgba(150,150,200,0.06);
+    box-shadow: 0 12px 36px rgba(120,110,150,0.03);
+  }
+  .section h2{
+    font-size:1.6rem; color:#333746; margin-bottom:18px; font-weight:800;
+  }
+  .section p{ color:#56606a; font-size:1rem; line-height:1.85 }
+
+  /* info grid */
+  .info-grid{
+    display:grid; grid-template-columns: 160px 1fr; gap:18px; align-items:start;
+  }
+  .label{ color:#8b98b0; font-weight:700; font-size:.95rem; text-transform:uppercase; letter-spacing:1px }
+  .value strong{ color:#36404a; font-weight:800; display:block; margin-bottom:6px }
+
+  /* effects list */
+  .effects-list{ list-style:none; padding:0; margin:0; display:grid; gap:12px }
+  .effects-list li{
+    background: linear-gradient(180deg, rgba(250,250,255,0.6), rgba(250,245,250,0.7));
+    padding:16px; border-radius:12px; border:1px solid rgba(140,140,170,0.05);
+    display:flex; gap:12px; align-items:flex-start;
+  }
+  .effects-list li strong{ color:#567; font-weight:800 }
+
+  /* footer */
+  footer{ margin-top:40px; text-align:center; color:#6e7880; font-size:0.95rem }
+
+  /* fade-up animation */
+  .fade-up{ opacity:0; transform: translateY(18px); transition: all .9s cubic-bezier(.18,.9,.32,1); }
+  .fade-up.show{ opacity:1; transform: translateY(0) }
+
+  /* responsive */
+  @media (max-width:980px){
+    .hero-inner{ grid-template-columns:1fr; gap:20px }
+    .hero{ padding:28px 12px 36px }
+    .hero-copy h1{ font-size:1.8rem }
+    .hero-visual{ max-width:560px; margin:0 auto }
+  }
+  @media (max-width:520px){
+    .wrap{ padding:18px }
+    .nav-links{ display:none }
+    .logo{ font-size:1rem }
+    .hero-copy h1{ font-size:1.35rem }
+    .lead{ font-size:.98rem }
+    .visual-card{ border-radius:18px }
+    .section{ padding:22px }
+  }
+</style>
+</head>
+<body>
+
+  <!-- soft particles -->
+  <div class="particle-layer" aria-hidden="true">
+    <span class="particle p1"></span>
+    <span class="particle p2"></span>
+    <span class="particle p3"></span>
+    <span class="particle p4"></span>
+    <span class="particle p5"></span>
+  </div>
+
+  <div class="wrap">
+    <nav>
+      <div class="logo"><span class="icon">🕊️</span><div>Peace Culture</div></div>
+      <div class="nav-links">
+        <a href="#overview">概要</a>
+        <a href="#background">背景</a>
+        <a href="#content">コンテンツ</a>
+        <a href="#impact">効果</a>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero" role="banner">
+      <div class="hero-inner">
+        <div class="hero-copy fade-up" id="hero-copy">
+          <h1>宗教が出会い、文化が溶け合う場所。</h1>
+          <p class="lead">長崎の共存の歴史を基に、デジタルの力で
+            <span class="no-wrap">「平和とつながり」</span>
+              を体験するVRワールド。</p>
+        </div>
+
+        <div class="hero-visual fade-up" id="hero-visual">
+          <div class="visual-frame">
+            <div class="visual-card" role="img" aria-label="長崎の宗教建築VRワールド">
+              <!-- ここに画像ファイル名を置いてください -->
+              <img src="main.jpg" alt="長崎の宗教建築 VR ワールドのメインビジュアル">
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- EVENT OVERVIEW -->
+    <section class="section fade-up" id="overview" tabindex="-1">
+      <h2>開催概要</h2>
+      <div class="info-grid">
+        <div class="label">Date & Time</div>
+        <div class="value"><strong>2025年11月24日（月） 13:00〜15:00</strong>（初めにプレゼンが30分、その後体験交流を実施）</div>
+
+        <div class="label">Format</div>
+        <div class="value">3DCG VRワールド（VRChat）を利用したオンライン／会場ハイブリッド想定</div>
+
+        <div class="label">Theme</div>
+        <div class="value">宗教共存からみる文化と平和</div>
+
+        <div class="label">Location</div>
+        <div class="value">長崎県の宗教建築（VRにて再現）</div>
+      </div>
+    </section>
+
+    <!-- BACKGROUND -->
+    <section class="section fade-up" id="background">
+      <h2>背景・意義</h2>
+      <p><strong>長崎は、仏教・キリスト教・神道が歴史的に共存してきた場所</strong>です。一方で弾圧の歴史もあり、その教訓は現代の対立を考えるうえで大切な示唆を与えます。本プロジェクトは、そうした歴史を尊重しつつ、次世代に伝えるためのデジタル表現を目指します。</p>
+    </section>
+
+    <!-- CONTENT -->
+    <section class="section fade-up" id="content">
+      <h2>コンテンツ</h2>
+      <ul class="effects-list">
+        <li><div><strong>3Dアセット（寺院・教会・神社）</strong><div>長崎を代表する宗教建築を再現します。</div></div></li>
+        <li><div><strong>ながさきくんち</strong><div>伝統行事をオリジナルモデルで再現します。</div></div></li>
+        <li><div><strong>祭壇</strong><div>祭壇を作成し、寺付近に設置します。</div></div></li>
+        <li><div><strong>解説コンテンツ</strong><div>各建物の歴史や特徴を実物写真とともに詳細に解説します。</div></div></li>
+      </ul>
+    </section>
+
+    <!-- IMPACT -->
+    <section class="section fade-up" id="impact">
+      <h2>期待される効果</h2>
+      <div class="effects-list">
+        <li><div><strong>理解促進</strong><div>３つの宗教の共存という貴重な文化遺産の継承。</div></div></li>
+        <li><div><strong>歴史教育</strong><div>宗教弾圧の歴史を通じた人権・平和教育の推進。</div></div></li>
+        <li><div><strong>文化継承</strong><div>デジタル技術による伝統文化の保存と次世代への継承。</div></div></li>
+        <li><div><strong>平和への意識喚起</strong><div>宗教対立が続く現代世界への平和的共存のメッセージ発信。</div></div></li>
+        <li><div><strong>多様性の尊重</strong><div>異なる価値観や信念を持つ人々の共存の重要性を示す。</div></div></li>
+      </div>
+    </section>
+
+    <footer class="fade-up">
+      <p>© 2025 ピース・カルチャープロジェクト — 長崎の歴史と文化を次世代へ</p>
+    </footer>
+  </div>
+
+<script>
+  // fade-up をスクロールで表示
+  (function(){
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if(e.isIntersecting) e.target.classList.add('show');
+      });
+    }, {threshold: 0.12});
+    document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+  })();
+
+  // 高速スクロール時の微調整：ヒーロー画像の軽い視差（任意、静かに）
+  (function(){
+    const visual = document.querySelector('.visual-card img');
+    if(!visual) return;
+    let lastY = 0;
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      const diff = y - lastY;
+      lastY = y;
+      // ゆっくり動かす（小さめ）
+      const t = Math.min(1, y / 800);
+      visual.style.transform = `translateY(${t * -6}px) scale(1.002)`;
+    }, {passive:true});
+  })();
+</script>
+
+</body>
+</html>
